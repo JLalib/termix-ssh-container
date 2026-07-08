@@ -25,30 +25,54 @@ Termix es una plataforma web de gestión de servidores profesional, open source 
 ## Cómo usar este repositorio
 
 1. Clona este repositorio:
-   \`\`\`bash
+   ```
+   bash
    git clone https://github.com/JLalib/termix-ssh-container.git
    cd termix-ssh-container
-   \`\`\`
+   ```
 
 2. Copia el archivo de ejemplo de variables de entorno:
-   \`\`\`bash
+   ```
+   bash
    cp .env.example .env
-   \`\`\`
+   ```
 
-3. Edita el archivo \`.env\` con tu configuración:
-   - \`TZ\`: Tu zona horaria (ej: America/Madrid)
+3. Edita el archivo `.env` con tu configuración:
+   - `TZ`: Tu zona horaria (ej: America/Madrid)
    - Otras variables según necesites (consultar documentación de Termix)
 
 4. Levanta el contenedor:
-   \`\`\`bash
+   ```
+   bash
    docker-compose up -d
-   \`\`\`
+   ```
 
-5. Accede a la interfaz web en: \`http://localhost:8080\` (o el puerto que configuraras)
+5. Accede a la interfaz web en: `http://localhost:8080` (o el puerto que configuraras)
+
+## Contenido de docker-compose.yml
+
+```yaml
+version: '3.8'
+
+services:
+  termix:
+    image: ghcr.io/lukegus/termix:latest
+    container_name: termix
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - termix-data:/app/data
+    environment:
+      - PORT=8080
+
+volumes:
+  termix-data:
+```
 
 ## Configuración
 
-El archivo \`docker-compose.yml\` está configurado para usar la imagen oficial de Termix. Puedes personalizar:
+El archivo `docker-compose.yml` está configurado para usar la imagen oficial de Termix. Puedes personalizar:
 - Puertos (modificando el mapeo de puertos en docker-compose.yml)
 - Variables de entorno (en el archivo .env)
 - Volúmenes (para persistir datos)
